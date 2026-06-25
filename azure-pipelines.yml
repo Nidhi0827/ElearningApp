@@ -1,0 +1,34 @@
+trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '18.x'
+    displayName: 'Install Node.js'
+
+  - script: |
+      echo "Build started"
+      echo "Listing project files:"
+      ls -la
+    displayName: 'Verify project files'
+
+  - task: CopyFiles@2
+    inputs:
+      SourceFolder: '$(Build.SourcesDirectory)'
+      Contents: |
+        **/*.html
+        **/*.css
+        **/*.js
+        !node_modules/**
+      TargetFolder: '$(Build.ArtifactStagingDirectory)'
+    displayName: 'Copy app files'
+
+  - task: PublishBuildArtifacts@1
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+      ArtifactName: 'elearning-drop'
+    displayName: 'Publish artifact'
