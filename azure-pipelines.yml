@@ -27,6 +27,7 @@ stages:
                 **/*.html
                 **/*.css
                 **/*.js
+                **/package.json
                 !node_modules/**
               TargetFolder: '$(Build.ArtifactStagingDirectory)'
             displayName: 'Copy app files'
