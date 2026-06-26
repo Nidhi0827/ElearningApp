@@ -4,31 +4,54 @@ trigger:
 pool:
   vmImage: 'ubuntu-latest'
 
-steps:
-  - task: UseNode@1
-    inputs:
-      versionSpec: '20.x'
-    displayName: 'Install Node.js'
+stages:
+  - stage: Build
+    displayName: 'Build Stage'
+    jobs:
+      - job: BuildJob
+        steps:
+          - task: UseNode@1
+            inputs:
+              version: '20.x'
+            displayName: 'Install Node.js'
 
-  - script: |
-      echo "Build started"
-      echo "Listing project files:"
-      ls -la
-    displayName: 'Verify project files'
+          - script: |
+              echo "Build started"
+              ls -la
+            displayName: 'Verify project files'
 
-  - task: CopyFiles@2
-    inputs:
-      SourceFolder: '$(Build.SourcesDirectory)'
-      Contents: |
-        **/*.html
-        **/*.css
-        **/*.js
-        !node_modules/**
-      TargetFolder: '$(Build.ArtifactStagingDirectory)'
-    displayName: 'Copy app files'
+          - task: CopyFiles@2
+            inputs:
+              SourceFolder: '$(Build.SourcesDirectory)'
+              Contents: |
+                **/*.html
+                **/*.css
+                **/*.js
+                !node_modules/**
+              TargetFolder: '$(Build.ArtifactStagingDirectory)'
+            displayName: 'Copy app files'
 
-  - task: PublishBuildArtifacts@1
-    inputs:
-      PathtoPublish: '$(Build.ArtifactStagingDirectory)'
-      ArtifactName: 'elearning-drop'
-    displayName: 'Publish artifact'
+          - task: PublishBuildArtifacts@1
+            inputs:
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+              ArtifactName: 'elearning-drop'
+            displayName: 'Publish artifact'
+
+  - stage: Deploy
+    displayName: 'Deploy Stage'
+    dependsOn: Build
+    jobs:
+      - deployment: DeployJob
+        environment: 'production'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureWebApp@1
+                  inputs:
+                    azureSubscription: 'Azure subscription 1'
+                    appType: 'webAppLinux'
+                    appName: 'ELearning-Nidhi'
+                    package: '$(Pipeline.Workspace)/elearning-drop'
+                    runtimeStack: 'NODE|20-lts'
+                  displayName: 'Deploy to Azure App Service'
