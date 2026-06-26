@@ -2,6 +2,7 @@ const courses = [
     { id: 1, title: "Azure Fundamentals", desc: "Cloud basics & core services", duration: "4 hrs" },
     { id: 2, title: "DevOps Essentials", desc: "CI/CD, pipelines, and automation", duration: "6 hrs" },
     { id: 3, title: "Azure App Service", desc: "Deploy web apps to PaaS", duration: "3 hrs" },
+    { id: 4, title: "Azure Devops", desc: "Boards, Repos, Pipelines & CI/CD", duration: "5 hrs" }
 ];
 
 let completed = 0;
