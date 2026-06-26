@@ -51,7 +51,7 @@ stages:
                   inputs:
                     azureSubscription: 'Azure subscription 1'
                     appType: 'webAppLinux'
-                    appName: 'ELearningApp'
+                    appName: 'ELearning-Nidhi'
                     package: '$(Pipeline.Workspace)/elearning-drop'
                     runtimeStack: 'NODE|20-lts'
                   displayName: 'Deploy to Azure App Service'
