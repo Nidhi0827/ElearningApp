@@ -55,4 +55,5 @@ stages:
                     appName: 'ELearning-Nidhi'
                     package: '$(Pipeline.Workspace)/elearning-drop'
                     runtimeStack: 'NODE|20-lts'
+                    deploymentMethod: 'zioDeploy'
                   displayName: 'Deploy to Azure App Service'
